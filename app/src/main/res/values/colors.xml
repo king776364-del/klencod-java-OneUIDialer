@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#1A211E</color>
+    <color name="surface">#232B28</color>
+    <color name="surface_dark">#0D1512</color>
+    <color name="surface_tonal">#2E3A35</color>
+    <color name="accent">#86D8AE</color>
+    <color name="call_green">#5CBA7D</color>
+    <color name="call_red">#E5484D</color>
+    <color name="nav_bar">#202824</color>
+    <color name="nav_pill">#3A4F43</color>
+    <color name="text_primary">#E3EAE5</color>
+    <color name="text_dim">#A9B5AE</color>
+    <color name="scrim">#99000000</color>
+</resources>

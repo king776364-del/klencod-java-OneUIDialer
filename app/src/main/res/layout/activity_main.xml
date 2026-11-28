@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121214"
+    android:background="@color/bg"
     android:fitsSystemWindows="true">
 
     <LinearLayout
@@ -10,111 +10,241 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- الشريط العلوي -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp">
-
-            <TextView
-                android:id="@+id/btnMenu"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="☰"
-                android:textColor="#FFFFFF"
-                android:textSize="24sp" />
-
-            <TextView
-                android:id="@+id/txtTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="8dp"
-                android:layout_marginRight="8dp"
-                android:layout_weight="1"
-                android:textColor="#FFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- منطقة الصفحات -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1">
 
-            <!-- الصفحة 0: جهات الاتصال -->
+            <!-- ============ الصفحة الرئيسية: الأخيرة ============ -->
+            <LinearLayout
+                android:id="@+id/pageHome"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/pill_search"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp">
+
+                    <ImageView
+                        android:id="@+id/btnMenu"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_menu"
+                        android:tint="@color/text_primary" />
+
+                    <EditText
+                        android:id="@+id/edtSearchHome"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="@string/search_hint"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_dim"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <ListView
+                        android:id="@+id/listHome"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:cacheColorHint="#00000000"
+                        android:clipToPadding="false"
+                        android:divider="@null"
+                        android:dividerHeight="0dp"
+                        android:listSelector="#00000000"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:scrollbars="none" />
+
+                    <TextView
+                        android:id="@+id/txtEmptyHome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:padding="24dp"
+                        android:text="@string/empty_recents"
+                        android:textColor="@color/text_dim"
+                        android:textSize="16sp" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- ============ لوحة المفاتيح ============ -->
+            <LinearLayout
+                android:id="@+id/pageKeypad"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp">
+
+                    <TextView
+                        android:id="@+id/txtSuggestLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:paddingTop="16dp"
+                        android:text="@string/suggested"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp" />
+
+                    <ScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/suggestList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </ScrollView>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/dialPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="3"
+                    android:background="@drawable/panel_keypad"
+                    android:orientation="vertical"
+                    android:paddingBottom="12dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp">
+
+                        <TextView
+                            android:id="@+id/txtDial"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="56dp"
+                            android:layout_marginRight="56dp"
+                            android:ellipsize="start"
+                            android:gravity="center"
+                            android:singleLine="true"
+                            android:textColor="@color/text_primary"
+                            android:textSize="34sp" />
+
+                        <ImageView
+                            android:id="@+id/btnBackspace"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="end|center_vertical"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_backspace"
+                            android:tint="@color/text_primary"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:id="@+id/keypadGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:id="@+id/btnCall"
+                        android:layout_width="190dp"
+                        android:layout_height="64dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/call_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:src="@drawable/ic_call"
+                            android:tint="#0C2F1B" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="10dp"
+                            android:text="@string/call_label"
+                            android:textColor="#0C2F1B"
+                            android:textSize="19sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ جهات الاتصال ============ -->
             <LinearLayout
                 android:id="@+id/pageContacts"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp">
-
-                <EditText
-                    android:id="@+id/edtSearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:background="@drawable/card_row_dark"
-                    android:hint="@string/search_hint"
-                    android:imeOptions="actionSearch"
-                    android:inputType="text"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
-                    android:singleLine="true"
-                    android:textColor="#FFFFFF"
-                    android:textColorHint="#80808A" />
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
+                    android:layout_height="58dp"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/pill_search"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp">
 
-                    <TextView
-                        android:id="@+id/tabAll"
-                        android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_weight="1"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:text="@string/tab_all"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp" />
+                    <ImageView
+                        android:id="@+id/btnBackContacts"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_arrow_back"
+                        android:tint="@color/text_primary" />
 
-                    <TextView
-                        android:id="@+id/tabRecent"
+                    <EditText
+                        android:id="@+id/edtSearchContacts"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_marginLeft="6dp"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:text="@string/tab_recent"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/tabFav"
-                        android:layout_width="0dp"
-                        android:layout_height="40dp"
-                        android:layout_marginLeft="6dp"
-                        android:layout_weight="1"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:text="@string/tab_favorites"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp" />
+                        android:background="@null"
+                        android:hint="@string/search_hint"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_dim"
+                        android:textSize="18sp" />
                 </LinearLayout>
 
                 <FrameLayout
@@ -130,494 +260,477 @@
                         android:divider="@null"
                         android:dividerHeight="0dp"
                         android:listSelector="#00000000"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
                         android:scrollbars="none" />
 
                     <TextView
-                        android:id="@+id/txtEmpty"
+                        android:id="@+id/txtEmptyContacts"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:padding="24dp"
                         android:text="@string/empty_contacts"
-                        android:textColor="#80808A"
-                        android:textSize="15sp" />
+                        android:textColor="@color/text_dim"
+                        android:textSize="16sp" />
                 </FrameLayout>
             </LinearLayout>
 
-            <!-- الصفحة 1: لوحة المفاتيح -->
+            <!-- ============ الإعدادات ============ -->
             <LinearLayout
-                android:id="@+id/pageKeypad"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:visibility="gone">
-
-                <TextView
-                    android:id="@+id/txtDial"
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:ellipsize="start"
-                    android:gravity="center"
-                    android:singleLine="true"
-                    android:textColor="#FFFFFF"
-                    android:textSize="32sp" />
-
-                <TextView
-                    android:id="@+id/txtDialName"
-                    android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:gravity="center"
-                    android:singleLine="true"
-                    android:textColor="#1FA85A"
-                    android:textSize="15sp" />
-
-                <LinearLayout
-                    android:id="@+id/keypadGrid"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="84dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingBottom="8dp"
-                    android:paddingTop="8dp">
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1" />
-
-                    <TextView
-                        android:id="@+id/btnCall"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="2"
-                        android:background="@drawable/pill_call_green"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:text="📞"
-                        android:textColor="#FFFFFF"
-                        android:textSize="28sp" />
-
-                    <TextView
-                        android:id="@+id/btnBackspace"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:text="⌫"
-                        android:textColor="#CFCFD6"
-                        android:textSize="26sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- الصفحة 2: الإعدادات -->
-            <ScrollView
                 android:id="@+id/pageSettings"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:fillViewport="true"
+                android:orientation="vertical"
                 android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:layout_height="72dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp">
 
-                    <!-- الاتصال الافتراضي -->
+                    <ImageView
+                        android:id="@+id/btnBackSettings"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_arrow_back"
+                        android:tint="@color/text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginRight="16dp"
+                        android:text="@string/title_settings"
+                        android:textColor="@color/text_primary"
+                        android:textSize="26sp" />
+                </LinearLayout>
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:scrollbars="none">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="14dp"
-                        android:background="@drawable/card_row_dark"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:paddingBottom="24dp"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
 
+                        <!-- تطبيق الاتصال -->
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/settings_default_title"
-                            android:textColor="#FFFFFF"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="12dp"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/settings_default_desc"
-                            android:textColor="#9A9AA2"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/btnDefaultDialer"
-                            android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            android:background="@drawable/pill_nav_active"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:text="@string/settings_default_btn"
-                            android:textColor="#FFFFFF"
+                            android:paddingBottom="8dp"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:paddingTop="12dp"
+                            android:text="@string/sec_default"
+                            android:textColor="@color/accent"
                             android:textSize="14sp" />
-                    </LinearLayout>
-
-                    <!-- فيديو الخلفية -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="14dp"
-                        android:background="@drawable/card_row_dark"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/settings_video_title"
-                            android:textColor="#FFFFFF"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-
-                        <VideoView
-                            android:id="@+id/videoPreview"
-                            android:layout_width="match_parent"
-                            android:layout_height="180dp"
-                            android:layout_marginBottom="8dp"
-                            android:layout_marginTop="10dp"
-                            android:visibility="gone" />
-
-                        <TextView
-                            android:id="@+id/txtVideoName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="12dp"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/video_none"
-                            android:textColor="#9A9AA2"
-                            android:textSize="13sp" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            android:orientation="horizontal">
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/card_dark"
+                            android:orientation="vertical"
+                            android:padding="18dp">
 
                             <TextView
-                                android:id="@+id/btnPickVideo"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:background="@drawable/pill_nav_active"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:gravity="center"
-                                android:text="@string/settings_video_btn"
-                                android:textColor="#FFFFFF"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/default_title"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/txtDefaultStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="14dp"
+                                android:layout_marginTop="6dp"
+                                android:text="@string/default_not_set"
+                                android:textColor="@color/text_dim"
                                 android:textSize="14sp" />
 
                             <TextView
-                                android:id="@+id/btnClearVideo"
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_marginLeft="8dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/pill_nav_active"
+                                android:id="@+id/btnDefaultDialer"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:background="@drawable/btn_tonal"
                                 android:clickable="true"
                                 android:focusable="true"
                                 android:gravity="center"
-                                android:text="@string/settings_video_clear"
-                                android:textColor="#FFFFFF"
-                                android:textSize="14sp" />
+                                android:text="@string/default_btn"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp" />
                         </LinearLayout>
 
-                        <Switch
-                            android:id="@+id/switchCard"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:text="@string/settings_card_switch"
-                            android:textColor="#CFCFD6" />
-                    </LinearLayout>
-
-                    <!-- القراءة الصوتية -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/card_row_dark"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
+                        <!-- بطاقة المتصل -->
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/settings_tts_title"
-                            android:textColor="#FFFFFF"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-
-                        <Switch
-                            android:id="@+id/switchTts"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="12dp"
-                            android:layout_marginTop="8dp"
-                            android:text="@string/settings_tts_switch"
-                            android:textColor="#CFCFD6" />
-
-                        <TextView
-                            android:id="@+id/btnTestTts"
-                            android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            android:background="@drawable/pill_nav_active"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:text="@string/settings_tts_test"
-                            android:textColor="#FFFFFF"
+                            android:paddingBottom="8dp"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:paddingTop="20dp"
+                            android:text="@string/sec_card"
+                            android:textColor="@color/accent"
                             android:textSize="14sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/card_dark"
+                            android:orientation="vertical"
+                            android:padding="18dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/video_title"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp" />
+
+                            <VideoView
+                                android:id="@+id/videoPreview"
+                                android:layout_width="match_parent"
+                                android:layout_height="190dp"
+                                android:layout_marginTop="12dp"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/txtVideoName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="14dp"
+                                android:layout_marginTop="6dp"
+                                android:text="@string/video_none"
+                                android:textColor="@color/text_dim"
+                                android:textSize="14sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/btnPickVideo"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/btn_tonal"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:text="@string/video_pick"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:id="@+id/btnClearVideo"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/btn_tonal"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:text="@string/video_clear"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="15sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- المكالمات -->
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingBottom="8dp"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:paddingTop="20dp"
+                            android:text="@string/sec_calls"
+                            android:textColor="@color/accent"
+                            android:textSize="14sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/card_dark"
+                            android:orientation="vertical"
+                            android:padding="18dp">
+
+                            <Switch
+                                android:id="@+id/switchAnnounce"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:text="@string/sw_announce"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp" />
+
+                            <Switch
+                                android:id="@+id/switchAutoRecord"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:text="@string/sw_auto_record"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp" />
+
+                            <Switch
+                                android:id="@+id/switchProximity"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:text="@string/sw_proximity"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:id="@+id/btnTestTts"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:layout_marginTop="14dp"
+                                android:background="@drawable/btn_tonal"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:text="@string/tts_test"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/btnOpenRecordings"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/btn_tonal"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:text="@string/open_recordings"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp" />
+                        </LinearLayout>
                     </LinearLayout>
-                </LinearLayout>
-            </ScrollView>
+                </ScrollView>
+            </LinearLayout>
         </FrameLayout>
 
-        <!-- شريط التنقل السفلي -->
+        <!-- ============ شريط التنقل السفلي ============ -->
         <LinearLayout
+            android:id="@+id/bottomNav"
             android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:background="#1B1B1F"
+            android:layout_height="84dp"
+            android:background="@color/nav_bar"
             android:orientation="horizontal"
-            android:padding="8dp">
+            android:paddingTop="10dp">
 
-            <TextView
-                android:id="@+id/navContacts"
+            <LinearLayout
+                android:id="@+id/navHome"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="2dp"
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                android:gravity="center"
-                android:text="@string/nav_contacts"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-            <TextView
+                <FrameLayout
+                    android:id="@+id/navHomePill"
+                    android:layout_width="68dp"
+                    android:layout_height="34dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_home"
+                        android:tint="@color/text_primary" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/nav_home"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/navKeypad"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_margin="2dp"
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                android:gravity="center"
-                android:text="@string/nav_keypad"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/navSettings"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="2dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="@string/nav_settings"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                <FrameLayout
+                    android:id="@+id/navKeypadPill"
+                    android:layout_width="68dp"
+                    android:layout_height="34dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_dialpad"
+                        android:tint="@color/text_primary" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/nav_keypad"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- القائمة الجانبية -->
+    <!-- ============ القائمة الجانبية ============ -->
     <FrameLayout
         android:id="@+id/drawerOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#99000000"
+        android:background="@color/scrim"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone">
 
         <LinearLayout
             android:id="@+id/drawerPanel"
-            android:layout_width="280dp"
+            android:layout_width="310dp"
             android:layout_height="match_parent"
             android:layout_gravity="start"
-            android:background="#1B1B1F"
+            android:background="#151D1A"
             android:clickable="true"
             android:focusable="true"
             android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:layout_marginTop="12dp"
-                android:text="@string/drawer_title"
-                android:textColor="#FFFFFF"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/drawerContacts"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:paddingLeft="12dp"
-                android:paddingRight="12dp"
-                android:text="@string/drawer_contacts"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/drawerKeypad"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:paddingLeft="12dp"
-                android:paddingRight="12dp"
-                android:text="@string/drawer_keypad"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/drawerSettings"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:paddingLeft="12dp"
-                android:paddingRight="12dp"
-                android:text="@string/drawer_settings"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp" />
-        </LinearLayout>
-    </FrameLayout>
-
-    <!-- بطاقة الاتصال (فيديو الخلفية) - آخر عنصر ليظهر فوق كل شيء -->
-    <FrameLayout
-        android:id="@+id/callCard"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#0B0B0D"
-        android:clickable="true"
-        android:focusable="true"
-        android:visibility="gone">
-
-        <VideoView
-            android:id="@+id/videoCard"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:visibility="gone" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="#55000000" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
             android:padding="24dp">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
             <TextView
-                android:id="@+id/cardAvatar"
-                android:layout_width="112dp"
-                android:layout_height="112dp"
-                android:background="@drawable/pill_nav_active"
-                android:gravity="center"
-                android:textColor="#FFFFFF"
-                android:textSize="44sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/cardName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
-                android:singleLine="true"
-                android:textColor="#FFFFFF"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/cardNumber"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:singleLine="true"
-                android:textColor="#D8D8DE"
-                android:textSize="17sp" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+                android:layout_marginBottom="28dp"
+                android:layout_marginTop="28dp"
+                android:text="@string/drawer_title"
+                android:textColor="@color/text_primary"
+                android:textSize="32sp" />
 
             <LinearLayout
+                android:id="@+id/drawerContacts"
                 android:layout_width="match_parent"
-                android:layout_height="76dp"
-                android:layout_marginBottom="32dp"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/btnCardCancel"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="12dp"
-                    android:layout_marginRight="12dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/pill_call_red"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="✖"
-                    android:textColor="#FFFFFF"
-                    android:textSize="28sp" />
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_people"
+                    android:tint="@color/text_dim" />
 
                 <TextView
-                    android:id="@+id/btnCardCall"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="12dp"
-                    android:layout_marginRight="12dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/pill_call_green"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="📞"
-                    android:textColor="#FFFFFF"
-                    android:textSize="28sp" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:text="@string/drawer_contacts"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerRecordings"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_mic"
+                    android:tint="@color/text_dim" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:text="@string/drawer_recordings"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerSettings"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_settings"
+                    android:tint="@color/text_dim" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:text="@string/drawer_settings"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerClearLog"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_delete"
+                    android:tint="@color/text_dim" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:text="@string/drawer_clear_log"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>

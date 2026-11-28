@@ -2,53 +2,92 @@
 <resources>
     <string name="app_name">OneUI Dialer</string>
 
+    <string name="nav_home">الصفحة الرئيسية</string>
+    <string name="nav_keypad">لوحة المفاتيح</string>
+
+    <string name="search_hint">البحث في جهات الاتصال</string>
     <string name="title_contacts">جهات الاتصال</string>
-    <string name="title_keypad">لوحة المفاتيح</string>
     <string name="title_settings">الإعدادات</string>
+    <string name="title_recordings">تسجيلات المكالمات</string>
 
-    <string name="nav_contacts">👤\nجهات الاتصال</string>
-    <string name="nav_keypad">⌨\nالمفاتيح</string>
-    <string name="nav_settings">⚙\nالإعدادات</string>
+    <string name="suggested">مُقترَحة</string>
+    <string name="section_contacts">جهات الاتصال</string>
+    <string name="section_recents">الأخيرة</string>
+    <string name="today">اليوم</string>
+    <string name="yesterday">أمس</string>
 
-    <string name="search_hint">ابحث بالاسم أو الرقم</string>
-    <string name="tab_all">الكل</string>
-    <string name="tab_recent">الأخيرة</string>
-    <string name="tab_favorites">المفضلة</string>
-
-    <string name="empty_contacts">لا توجد جهات اتصال لعرضها</string>
     <string name="empty_recents">لا توجد مكالمات حديثة</string>
-    <string name="empty_favorites">لا توجد جهات مفضلة</string>
-    <string name="empty_no_permission">اسمح بالوصول إلى جهات الاتصال لعرضها</string>
-    <string name="empty_no_calllog_permission">اسمح بالوصول إلى سجل المكالمات لعرضه</string>
+    <string name="empty_contacts">لا توجد جهات اتصال لعرضها</string>
+    <string name="empty_recordings">لا توجد تسجيلات بعد</string>
+    <string name="empty_no_contacts_perm">اسمح بالوصول إلى جهات الاتصال لعرضها</string>
+    <string name="empty_no_calllog_perm">اسمح بالوصول إلى سجل المكالمات لعرضه</string>
 
-    <string name="drawer_title">OneUI Dialer</string>
-    <string name="drawer_contacts">👤  جهات الاتصال</string>
-    <string name="drawer_keypad">⌨  لوحة المفاتيح</string>
-    <string name="drawer_settings">⚙  الإعدادات</string>
+    <string name="drawer_title">الهاتف</string>
+    <string name="drawer_contacts">جهات الاتصال</string>
+    <string name="drawer_recordings">تسجيلات المكالمات</string>
+    <string name="drawer_settings">الإعدادات</string>
+    <string name="drawer_clear_log">محو سجلّ المكالمات</string>
 
-    <string name="settings_default_title">تطبيق الاتصال الافتراضي</string>
-    <string name="settings_default_desc">اجعل هذا التطبيق هو المسؤول عن الاتصال</string>
-    <string name="settings_default_btn">تعيين كتطبيق اتصال افتراضي</string>
-    <string name="default_already">التطبيق هو الاتصال الافتراضي بالفعل</string>
+    <string name="call_label">اتصال</string>
+    <string name="enter_number">أدخل رقماً أولاً</string>
+    <string name="call_failed">تعذر إجراء المكالمة</string>
+    <string name="call_permission_needed">يلزم السماح بصلاحية الاتصال</string>
+
+    <string name="clear_log_title">محو سجلّ المكالمات؟</string>
+    <string name="clear_log_msg">سيتم حذف كل المكالمات من السجل ولا يمكن التراجع.</string>
+    <string name="yes">نعم</string>
+    <string name="cancel">إلغاء</string>
+    <string name="log_cleared">تم محو السجل</string>
+    <string name="log_clear_failed">تعذر محو السجل. اسمح بالصلاحية ثم أعد المحاولة</string>
+
+    <string name="sec_default">تطبيق الاتصال</string>
+    <string name="default_title">تطبيق الاتصال الافتراضي</string>
+    <string name="default_btn">تعيين كتطبيق اتصال افتراضي</string>
+    <string name="default_is_set">✔ التطبيق هو الاتصال الافتراضي — كل الميزات تعمل</string>
+    <string name="default_not_set">الميزات (الفيديو، نطق الاسم، التسجيل، حساس القرب) تعمل فقط عند تعيين التطبيق كتطبيق اتصال افتراضي</string>
     <string name="default_failed">تعذر فتح إعدادات التطبيق الافتراضي على هذا الجهاز</string>
 
-    <string name="settings_video_title">فيديو خلفية بطاقة الاتصال</string>
-    <string name="settings_video_btn">اختيار فيديو</string>
-    <string name="settings_video_clear">إزالة الفيديو</string>
-    <string name="settings_card_switch">عرض بطاقة الاتصال قبل المكالمة</string>
+    <string name="sec_card">بطاقة المتصل</string>
+    <string name="video_title">فيديو خلفية بطاقة المتصل</string>
+    <string name="video_pick">اختيار فيديو</string>
+    <string name="video_clear">إزالة الفيديو</string>
     <string name="video_none">لم يتم اختيار فيديو</string>
     <string name="video_selected">تم اختيار الفيديو</string>
     <string name="video_pick_failed">تعذر فتح منتقي الفيديو</string>
 
-    <string name="settings_tts_title">قراءة اسم المتصل صوتياً</string>
-    <string name="settings_tts_switch">تفعيل القراءة الصوتية</string>
-    <string name="settings_tts_test">تجربة الصوت</string>
+    <string name="sec_calls">المكالمات</string>
+    <string name="sw_announce">نطق اسم المتصل بصوت عالٍ</string>
+    <string name="sw_auto_record">تسجيل المكالمات تلقائياً</string>
+    <string name="sw_proximity">إطفاء الشاشة عند تقريب الهاتف من الأذن</string>
+    <string name="tts_test">تجربة صوت النطق</string>
+    <string name="open_recordings">فتح التسجيلات</string>
     <string name="tts_unavailable">الصوت غير متوفر على هذا الجهاز</string>
-    <string name="tts_test_text">اتصال من أحمد</string>
-    <string name="tts_calling">جارٍ الاتصال بـ %1$s</string>
+    <string name="tts_test_text">مكالمة واردة من أحمد</string>
+    <string name="speech_incoming_named">مكالمة واردة من %1$s</string>
+    <string name="speech_incoming_number">مكالمة واردة من الرقم %1$s</string>
+    <string name="speech_incoming_unknown">مكالمة واردة من رقم مجهول</string>
 
-    <string name="enter_number">أدخل رقماً أولاً</string>
-    <string name="call_failed">تعذر إجراء المكالمة</string>
-    <string name="call_permission_needed">يلزم السماح بصلاحية الاتصال</string>
-    <string name="calling_label">اتصال</string>
+    <string name="call_incoming">مكالمة واردة</string>
+    <string name="call_dialing">جارٍ الاتصال…</string>
+    <string name="call_holding">قيد الانتظار</string>
+    <string name="call_ended">انتهت المكالمة</string>
+    <string name="call_unknown_number">رقم خاص</string>
+    <string name="act_mute">كتم</string>
+    <string name="act_speaker">السماعة</string>
+    <string name="act_keypad">المفاتيح</string>
+    <string name="act_record">تسجيل</string>
+    <string name="act_recording">يسجّل…</string>
+    <string name="act_hide">إخفاء</string>
+    <string name="rec_started">بدأ التسجيل</string>
+    <string name="rec_started_hint">بدأ التسجيل عبر الميكروفون — فعّل السماعة لتسجيل الطرفين</string>
+    <string name="rec_saved">تم حفظ التسجيل</string>
+    <string name="rec_failed">تعذر بدء التسجيل على هذا الجهاز</string>
+    <string name="rec_need_permission">اسمح بالميكروفون ثم اضغط تسجيل مجدداً</string>
+    <string name="rec_delete_title">حذف التسجيل؟</string>
+    <string name="notif_incoming_channel">المكالمات الواردة</string>
+    <string name="notif_ongoing_channel">المكالمة الجارية</string>
+    <string name="notif_answer">رد</string>
+    <string name="notif_decline">رفض</string>
+    <string name="notif_end">إنهاء</string>
+    <string name="notif_ongoing_text">مكالمة جارية</string>
 </resources>
